@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Indicadores Económicos</title>
 
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -32,9 +32,18 @@
 
     body {
         font-family: 'Inter', sans-serif;
-        background: linear-gradient(180deg, var(--bg1), var(--bg2));
+
+        background:
+            linear-gradient(
+                180deg,
+                var(--bg1),
+                var(--bg2)
+            );
+
         min-height: 100vh;
+
         padding: 2rem 1rem;
+
         color: var(--text);
     }
 
@@ -112,6 +121,7 @@
         font-weight: 800;
         line-height: 1;
         font-size: clamp(2.3rem, 5vw, 4rem);
+        word-break: break-word;
     }
 
     .small .value {
@@ -133,12 +143,14 @@
     }
 
     @media(max-width: 900px) {
+
         .card.big {
             grid-column: span 1;
         }
     }
 
     @media(max-width: 768px) {
+
         body {
             padding: 1rem;
         }
@@ -155,14 +167,15 @@
 </head>
 <body>
 
-
 <div class="container">
 
     <header class="header">
 
         <div>
             <h1>Indicadores Económicos</h1>
-            <p class="subtitle">Datos actualizados desde mindicador.cl</p>
+            <p class="subtitle">
+                Datos actualizados desde mindicador.cl
+            </p>
         </div>
 
         <div class="fecha" id="fecha">
@@ -213,6 +226,21 @@
             <div class="value">...</div>
         </section>
 
+        <section class="card small" id="bitcoin">
+            <div class="label">Bitcoin</div>
+            <div class="value">...</div>
+        </section>
+
+        <section class="card small" id="imacec">
+            <div class="label">Imacec</div>
+            <div class="value">...</div>
+        </section>
+
+        <section class="card small" id="ivp">
+            <div class="label">IVP</div>
+            <div class="value">...</div>
+        </section>
+
     </main>
 
     <footer>
@@ -231,21 +259,36 @@
             year: 'numeric'
         };
 
-        const fecha = new Date().toLocaleDateString('es-CL', opciones);
+        const fecha = new Date().toLocaleDateString(
+            'es-CL',
+            opciones
+        );
 
         document.getElementById('fecha').textContent = fecha;
     }
 
     function money(valor, moneda) {
+
         return valor.toLocaleString('es-CL', {
+
             style: 'currency',
-            currency: moneda
+
+            currency: moneda,
+
+            minimumFractionDigits: 2,
+
+            maximumFractionDigits: 2
         });
     }
 
     function percent(valor) {
+
         return valor.toLocaleString('es-CL', {
-            minimumFractionDigits: 2
+
+            minimumFractionDigits: 2,
+
+            maximumFractionDigits: 2
+
         }) + ' %';
     }
 
@@ -256,7 +299,10 @@
         .then(response => {
 
             if (!response.ok) {
-                throw new Error('No fue posible cargar los indicadores');
+
+                throw new Error(
+                    'No fue posible cargar los indicadores'
+                );
             }
 
             return response.json();
@@ -265,29 +311,59 @@
         .then(data => {
 
             const datos = {
-                uf: money(data.uf.valor, 'CLP'),
-                dolar: money(data.dolar.valor, 'CLP'),
-                euro: money(data.euro.valor, 'CLP'),
-                utm: money(data.utm.valor, 'CLP'),
-                ipc: percent(data.ipc.valor),
-                tpm: percent(data.tpm.valor),
-                cobre: money(data.libra_cobre.valor, 'USD'),
-                desempleo: percent(data.tasa_desempleo.valor)
+
+                uf:
+                    money(data.uf.valor, 'CLP'),
+
+                dolar:
+                    money(data.dolar.valor, 'CLP'),
+
+                euro:
+                    money(data.euro.valor, 'CLP'),
+
+                utm:
+                    money(data.utm.valor, 'CLP'),
+
+                ipc:
+                    percent(data.ipc.valor),
+
+                tpm:
+                    percent(data.tpm.valor),
+
+                cobre:
+                    money(data.libra_cobre.valor, 'USD'),
+
+                desempleo:
+                    percent(data.tasa_desempleo.valor),
+
+                bitcoin:
+                    money(data.bitcoin.valor, 'USD'),
+
+                imacec:
+                    percent(data.imacec.valor),
+
+                ivp:
+                    money(data.ivp.valor, 'CLP')
             };
 
-            Object.entries(datos).forEach(([id, valor]) => {
+            Object.entries(datos)
 
-                const elemento = document.querySelector(`#${id} .value`);
+                .forEach(([id, valor]) => {
 
-                if (elemento) {
-                    elemento.textContent = valor;
-                }
-            });
+                    const elemento = document.querySelector(
+                        `#${id} .value`
+                    );
+
+                    if (elemento) {
+                        elemento.textContent = valor;
+                    }
+                });
         })
 
         .catch(error => {
 
             document.getElementById('indicadores').innerHTML = `
+
                 <div class="error">
                     ${error.message}
                 </div>
@@ -297,6 +373,7 @@
         });
 
 </script>
+
 
 </body>
 </html>
